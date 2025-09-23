@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1 id="heading" class="my-class">Wel</h1>
+    <p id="para" class="my-class">This is para</p>
+    <!-- Inline JS -->
+    <button onclick="changeText()">Click Me</button>
+    <button onclick="removeText()">Click Me to remove</button>
+    <script>
+      // Internal JavaScript
+      document.getElementById("heading").style.color = "blue";
+    </script>
+  </body>
+  <!-- External JS -->
+  <script src="index.js"></script>
+</html>
