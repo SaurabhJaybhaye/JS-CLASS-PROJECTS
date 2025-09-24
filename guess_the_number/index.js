@@ -1,34 +1,37 @@
-let secretNumber = Math.floor(Math.random() * 100) + 1;
+let secrateNumber = Math.floor(Math.random() * 100) + 1;
 let attempts = 0;
 
 function checkGuess() {
-  const guess = Number(document.getElementById("guessInput").value);
-  const message = document.getElementById("message");
-  attempts++;
-  document.getElementById("attempts").innerText = "Attempts: " + attempts;
+  let userInput = Number(document.querySelector("#guessInput").value);
+  let message = document.querySelector("#message");
 
-  if (!guess) {
-    message.textContent = "⚠️ Please enter a valid number!";
+  if (userInput === 0) {
+    message.innerText = "Please enter a value";
     message.style.color = "red";
     return;
-  }
-
-  if (guess === secretNumber) {
-    message.textContent = `🎉 Correct! The number was ${secretNumber}`;
-    message.style.color = "green";
-  } else if (guess > secretNumber) {
-    message.textContent = "📉 Too high! Try again.";
+  } else if (userInput === secrateNumber) {
+    message.innerText = "You Win! 🥳";
+    message.style.color = "Green";
+  } else if (userInput > secrateNumber) {
+    message.innerText = "Too High, Try Again";
     message.style.color = "orange";
   } else {
-    message.textContent = "📈 Too low! Try again.";
-    message.style.color = "blue";
+    message.innerText = "Too Low, Try Again";
+    message.style.color = "orange";
   }
+  updateAttempt();
+}
+
+function updateAttempt() {
+  attempts = attempts + 1;
+  const showAttempts = document.getElementById("attempts");
+  showAttempts.innerText = `Attempts: ${attempts} `;
 }
 
 function restartGame() {
-  secretNumber = Math.floor(Math.random() * 100) + 1;
+  secrateNumber = Math.floor(Math.random() * 100) + 1;
   attempts = 0;
+  document.getElementById("attempts").innerText = `Attempts: 0 `;
+  document.getElementById("message").innerText = "";
   document.getElementById("guessInput").value = "";
-  document.getElementById("message").textContent = "";
-  document.getElementById("attempts").innerText = "Attempts: 0";
 }
