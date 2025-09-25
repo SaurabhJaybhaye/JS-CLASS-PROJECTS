@@ -91,3 +91,17 @@ function nextLevel() {
   guessInput.placeholder = `Enter your guess between 1 to ${100 * level}`;
   showButtons("guess");
 }
+
+function startGame() {
+  document.getElementById("game-container").remove();
+  document.body.innerHTML = `<div class="game-container" id="game-container">
+  <h1 id="level">🎯 Level 1</h1>
+  <p class="attempts" id="attempts">Attempts Left: 7</p>
+  <input type="number" id="guessInput" placeholder="Enter your guess between 1 to 100" />
+  <br />
+  <div id="btn-container">
+    <button onclick="checkGuess()">Guess</button>
+  </div>
+  <p class="message" id="message"></p>
+</div>`;
+}
