@@ -8,14 +8,18 @@
   </head>
   <body>
     <div class="game-container">
-      <h1>🎯 Guess the Number</h1>
-      <p>I'm thinking of a number between 1 and 100.</p>
-      <input type="number" id="guessInput" placeholder="Enter your guess" />
+      <h1 id="level">🎯 Level 1</h1>
+      <p class="attempts" id="attempts">Attempts Left: 7</p>
+      <input
+        type="number"
+        id="guessInput"
+        placeholder="Enter your guess between 1 to 100"
+      />
       <br />
-      <button onclick="checkGuess()">Submit Guess</button>
-      <button onclick="restartGame()">Restart</button>
+      <div id="btn-container">
+        <button onclick="checkGuess()">Guess</button>
+      </div>
       <p class="message" id="message"></p>
-      <p class="attempts" id="attempts">Attempts: 0</p>
     </div>
 
     <script src="index.js"></script>
