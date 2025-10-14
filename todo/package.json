@@ -1,0 +1,30 @@
+{
+  "name": "todo",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/SaurabhJaybhaye/JS-CLASS-PROJECTS#readme",
+  "bugs": {
+    "url": "https://github.com/SaurabhJaybhaye/JS-CLASS-PROJECTS/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SaurabhJaybhaye/JS-CLASS-PROJECTS.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "mongoose": "^8.19.1"
+  }
+}
