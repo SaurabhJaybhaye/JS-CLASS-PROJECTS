@@ -6,7 +6,7 @@ const titleInput = document.getElementById("title");
 const descInput = document.getElementById("description");
 
 // Fetch all todos on load
-window.addEventListener("DOMContentLoaded", getTodos);
+// window.addEventListener("DOMContentLoaded", getTodos);
 
 // Get all todos
 async function getTodos() {
@@ -39,7 +39,7 @@ async function getTodos() {
 }
 
 // Add new todo
-addBtn.addEventListener("click", async () => {
+async function addTodo() {
   const title = titleInput.value.trim();
   const description = descInput.value.trim();
 
@@ -54,7 +54,7 @@ addBtn.addEventListener("click", async () => {
   titleInput.value = "";
   descInput.value = "";
   getTodos();
-});
+}
 
 // Toggle complete status
 async function toggleComplete(id, currentStatus) {
@@ -71,3 +71,5 @@ async function deleteTodo(id) {
   await fetch(`${API_URL}/${id}`, { method: "DELETE" });
   getTodos();
 }
+
+getTodos();
